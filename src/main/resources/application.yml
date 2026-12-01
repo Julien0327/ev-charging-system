@@ -1,0 +1,70 @@
+# ============================================================
+# EV Charging System — 应用配置
+# ============================================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ev-charging-system
+
+  # ========== 数据源配置（请根据实际环境修改） ==========
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/ev_charging?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    type: com.alibaba.druid.pool.DruidDataSource
+
+    # Druid 连接池配置
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      # Druid 监控页面（开发环境）
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: ${DRUID_USERNAME:admin}
+        login-password: ${DRUID_PASSWORD:}
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*"
+
+# ========== MyBatis Plus 配置 ==========
+mybatis-plus:
+  # 实体类包路径
+  type-aliases-package: com.course.ev_charging_system.entity
+  # Mapper XML 文件路径
+  mapper-locations: classpath*:/dao/**/*.xml
+  configuration:
+    # 驼峰命名转换
+    map-underscore-to-camel-case: true
+    # SQL 日志（开发环境开启）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  # 分页限制
+  page:
+    max-limit: 500
+  global-config:
+    db-config:
+      # 主键自增策略
+      id-type: auto
+      # 逻辑删除字段
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# ========== 日志配置 ==========
+logging:
+  level:
+    com.course.ev_charging_system: debug
+    com.baomidou.mybatisplus: debug
