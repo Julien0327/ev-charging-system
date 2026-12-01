@@ -37,8 +37,8 @@ function logout() {
       <div class="brand">
         <div class="brand-mark">EV</div>
         <div>
-          <h1>充电管理系统</h1>
-          <p>课程设计演示版</p>
+          <h1>EV Charging System</h1>
+          <p>新能源汽车充电系统</p>
         </div>
       </div>
 
