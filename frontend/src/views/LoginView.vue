@@ -201,10 +201,10 @@ async function submitRegister() {
 <template>
   <div class="login-page">
     <section class="login-panel intro-panel">
-      <span class="eyebrow">新能源 · 课程设计</span>
-      <h1>新能源汽车充电系统</h1>
+      <span class="eyebrow">新能源 · 充电运营</span>
+      <h1>EV Charging System</h1>
       <p>
-        当前版本已补齐登录、注册、运营商管理、车主充电和订单查询等课程设计核心流程。
+        面向新能源汽车充电运营场景，提供登录注册、运营商管理、车主充电与订单查询等完整业务流程。
       </p>
 
       <div class="feature-list">

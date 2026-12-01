@@ -133,7 +133,7 @@ erDiagram
 - **数据访问规范**：统一使用 MyBatis Plus 分页插件、逻辑删除与乐观锁策略。
 - **前后端分离**：后端提供 REST API 并通过 CORS 授权前端域名，前端使用 Vite 代理联调。
 - **可观测性**：Druid 提供 SQL 与连接池监控，应用日志按包级别分级输出。
-- **初始化体验**：启动时自动初始化演示数据，降低环境准备成本。
+- **初始化体验**：启动时自动初始化基础数据，降低环境准备成本。
 
 ## API 概览
 
@@ -195,7 +195,7 @@ cd ev-charging-system
 
 ```bash
 mysql -u root -p < doc/database.sql
-# 可选：导入扩展演示数据
+# 可选：导入扩展测试数据
 mysql -u root -p ev_charging < doc/more_test_data.sql
 ```
 
@@ -249,7 +249,7 @@ npm run dev
 ev-charging-system/
 ├── doc/                        # 数据库脚本与设计文档
 │   ├── database.sql            # 建库建表（5 张表 + 索引）
-│   └── more_test_data.sql      # 扩展演示数据
+│   └── more_test_data.sql      # 扩展测试数据
 ├── src/main/java/com/course/ev_charging_system/
 │   ├── controller/             # REST 接口层
 │   ├── service/                # 业务接口与实现
@@ -281,6 +281,6 @@ ev-charging-system/
 - [ ] Docker Compose 一键部署
 - [ ] 完善单元测试与 CI 流水线
 
-## 关于
+## 项目说明
 
-本项目源于 Java 面向对象课程设计，按照企业级前后端分离架构与工程规范实现，并持续迭代完善。欢迎通过 Issue 或 Pull Request 交流改进建议。
+EV Charging System 参考实际充电运营业务流程设计，覆盖充电设施管理、用户服务、充电交易与运营分析的完整业务链路。项目采用企业级前后端分离架构，遵循统一的接口契约、分层职责与工程规范，注重可维护性与可扩展性，并持续迭代完善。欢迎通过 Issue 或 Pull Request 提出改进建议。
